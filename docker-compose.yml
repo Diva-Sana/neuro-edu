@@ -1,0 +1,14 @@
+services:
+  aurahealth:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: aurahealth:latest
+    container_name: aurahealth
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - PORT=8000
+    restart: unless-stopped
